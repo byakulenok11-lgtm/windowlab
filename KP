@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WindowLab — Коммерческое предложение · Окна ПВХ в Алматы · B2B и розница</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #141414;
+    --bg-card: #1a1a1a;
+    --border: #2a2a2a;
+    --border-hi: #3a3a3a;
+    --text: #f5f5f5;
+    --text-mute: #a0a0a0;
+    --text-dim: #707070;
+    --accent: #d4ff3a;
+    --accent-2: #ff5722;
+    --accent-soft: rgba(212, 255, 58, 0.1);
+    --success: #4ade80;
+    --danger: #ff4757;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .logo-mark::before, .logo-mark::after {
+    content: '';
+    position: absolute;
+    background: var(--bg);
+  }
+  .logo-mark::before { width: 1.5px; height: 70%; }
+  .logo-mark::after { width: 70%; height: 1.5px; }
+  .header-contact {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .header-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--bg);
+    background: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 100px;
+    transition: all .2s;
+    border: 1px solid var(--accent);
+  }
+  .header-wa:hover { background: #b8e020; border-color: #b8e020; transform: translateY(-1px); }
+  .header-wa svg { width: 16px; height: 16px; }
+  @media (max-width: 640px) {
+    .header-wa { padding: 8px 14px; font-size: 13px; }
+    .header-wa span { display: none; }
+    .logo { font-size: 18px; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 100px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, #9fcb00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-mute);
+    max-width: 650px;
+    margin-bottom: 48px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 640px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 0; }
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--accent);
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+  .section-desc {
+    font-size: 17px;
+    color: var(--text-mute);
+    max-width: 650px;
+    margin-bottom: 48px;
+  }
+
+  /* ===== WHY US ===== */
+  .advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .advantage {
+    padding: 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .advantage:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  .advantage-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--border-hi);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .advantage:hover .advantage-num { color: var(--accent); }
+  .advantage h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .advantage p {
+    font-size: 14px;
+    color: var(--text-mute);
+    line-height: 1.6;
+  }
+
+  /* ===== WINDOWS TABLE ===== */
+  .windows-table {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 640px;
+  }
+  th {
+    background: var(--bg-card);
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-card); }
+  .price-cell {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .profile-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  /* ===== HARDWARE TABS ===== */
+  .hw-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hw-tabs::-webkit-scrollbar { display: none; }
+  .hw-tab {
+    padding: 18px 24px;
+    background: none;
+    border: none;
+    color: var(--text-mute);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: color .2s;
+    white-space: nowrap;
+  }
+  .hw-tab:hover { color: var(--text); }
+  .hw-tab.active { color: var(--accent); }
+  .hw-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .hw-tab-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    background: var(--border);
+    border-radius: 100px;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+  .hw-tab.active .hw-tab-badge { background: var(--accent-soft); color: var(--accent); }
+
+  .hw-panel {
+    display: none;
+    padding: 40px 0;
+    animation: fadeIn 0.3s ease-out;
+  }
+  .hw-panel.active { display: grid; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hw-panel {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 768px) { .hw-panel { grid-template-columns: 1fr; gap: 24px; padding: 24px 0; } }
+
+  .hw-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .hw-origin {
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .hw-desc {
+    color: var(--text-mute);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .hw-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 24px;
+    background: var(--bg-card);
+    border-radius: 4px;
+  }
+  .hw-meta-item h5 {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .hw-meta-item p { font-size: 14px; font-weight: 500; }
+
+  .hw-features {
+    list-style: none;
+  }
+  .hw-features li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .hw-features li:last-child { border-bottom: none; }
+  .hw-feat-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .hw-feat-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .hw-feat-desc {
+    font-size: 13px;
+    color: var(--text-mute);
+    line-height: 1.6;
+  }
+
+  /* ===== CALCULATOR ===== */
+  .calc {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 768px) { .calc { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; } }
+
+  .calc-form label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    margin-top: 24px;
+  }
+  .calc-form label:first-of-type { margin-top: 0; }
+  .calc-form select, .calc-form input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color .2s;
+  }
+  .calc-form select:focus, .calc-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  /* object type selector — cards */
+  .type-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .type-card {
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .type-card:hover { border-color: var(--border-hi); background: var(--bg-card); }
+  .type-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .type-card-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    transition: color .2s;
+  }
+  .type-card-icon svg { width: 100%; height: 100%; display: block; }
+  .type-card.selected .type-card-icon { color: var(--accent); }
+  .type-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .type-card-sub {
+    font-size: 12px;
+    color: var(--text-mute);
+    line-height: 1.4;
+  }
+  .type-card.selected .type-card-title { color: var(--text); }
+  .type-card.selected .type-card-sub { color: var(--text-mute); }
+
+  .type-hint {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    color: var(--text-mute);
+    line-height: 1.5;
+  }
+
+  .calc-result {
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .calc-result-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .calc-total {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .calc-info {
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* ===== TERMS ===== */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .term {
+    padding: 24px;
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+  .term h4 {
+    font-size: 14px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .term p { font-size: 16px; font-weight: 500; line-height: 1.5; }
+
+  /* ===== PROCESS ===== */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    position: relative;
+  }
+  .step {
+    position: relative;
+    padding: 32px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .step-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.3;
+  }
+  .step h4 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .step p {
+    font-size: 14px;
+    color: var(--text-mute);
+  }
+
+  /* ===== VOLUME INFO ===== */
+  .volume-block {
+    background: linear-gradient(135deg, #111 0%, #1a1a0a 100%);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .volume-block::before {
+    content: '1000+';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 200px;
+    color: var(--accent);
+    opacity: 0.06;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  @media (max-width: 640px) { .volume-block { padding: 32px 24px; } .volume-block::before { font-size: 120px; } }
+  .volume-headline {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .volume-text {
+    color: var(--text-mute);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+    position: relative;
+  }
+  .volume-text strong { color: var(--accent); }
+
+  /* ===== CTA ===== */
+  .cta {
+    padding: 100px 0;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #1a1a05 0%, var(--bg) 70%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cta h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .cta p {
+    font-size: 18px;
+    color: var(--text-mute);
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 32px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #b8e020; transform: translateY(-2px); }
+  .btn-outline {
+    border-color: var(--border-hi);
+    color: var(--text);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .footer h5 {
+    font-size: 11px;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .footer a { color: var(--text-mute); text-decoration: none; display: block; margin-bottom: 6px; }
+  .footer a:hover { color: var(--accent); }
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Animation on load */
+  .fade-up { animation: fadeUp 0.8s ease-out backwards; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      WindowLab
+    </div>
+    <div class="header-contact">
+      <a href="https://wa.me/77051004141" class="header-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg>
+        <span>Написать в WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag fade-up" style="animation-delay: 0.1s">WindowLab · Коммерческое предложение · 2026</div>
+    <h1 class="fade-up" style="animation-delay: 0.2s">
+      Пластиковые окна в&nbsp;Алматы — <em>быстро, качественно, с&nbsp;гарантией 5&nbsp;лет</em>
+    </h1>
+    <p class="hero-sub fade-up" style="animation-delay: 0.3s">
+      Немецкий профиль Grunder и&nbsp;Funke, немецкая и&nbsp;турецкая фурнитура. Работаем с&nbsp;заказами B2B и&nbsp;розницей&nbsp;— от&nbsp;одного окна до&nbsp;крупных объектов.
+    </p>
+    <div class="hero-stats fade-up" style="animation-delay: 0.4s">
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Комплектаций</div>
+      </div>
+      <div>
+        <div class="stat-num">5 лет</div>
+        <div class="stat-label">Гарантия на&nbsp;всё</div>
+      </div>
+      <div>
+        <div class="stat-num">Бесплатно</div>
+        <div class="stat-label">Замер при&nbsp;заказе</div>
+      </div>
+      <div>
+        <div class="stat-num">1000+ м²</div>
+        <div class="stat-label">Индивидуальная цена</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="container">
+    <div class="section-tag">Почему WindowLab</div>
+    <h2 class="section-title">5&nbsp;причин выбрать&nbsp;нас</h2>
+    <p class="section-desc">Работаем и&nbsp;с&nbsp;розничным клиентом, и&nbsp;с&nbsp;крупным заказом. Единый стандарт качества независимо от&nbsp;объёма.</p>
+
+    <div class="advantages-grid">
+      <div class="advantage">
+        <div class="advantage-num">01</div>
+        <h3>Собственное производство</h3>
+        <p>Нет посредников — цена напрямую от&nbsp;завода. Контроль качества на&nbsp;каждом этапе.</p>
+      </div>
+      <div class="advantage">
+        <div class="advantage-num">02</div>
+        <h3>B2B и&nbsp;розница</h3>
+        <p>Одно окно или тысяча&nbsp;— принимаем заказ любого объёма. Единое качество, разная цена.</p>
+      </div>
+      <div class="advantage">
+        <div class="advantage-num">03</div>
+        <h3>Бесплатный замер</h3>
+        <p>При оформлении заказа выезд замерщика по&nbsp;Алматы&nbsp;— за&nbsp;счёт WindowLab.</p>
+      </div>
+      <div class="advantage">
+        <div class="advantage-num">04</div>
+        <h3>Сроки прозрачно</h3>
+        <p>Срок производства зависит от&nbsp;объёма и&nbsp;фиксируется в&nbsp;договоре. Без сюрпризов.</p>
+      </div>
+      <div class="advantage">
+        <div class="advantage-num">05</div>
+        <h3>Гарантия 5&nbsp;лет</h3>
+        <p>5 лет на&nbsp;профиль, фурнитуру, стеклопакет и&nbsp;монтаж. Официальный договор.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINDOWS OFFER -->
+<section style="background: var(--bg-elev);">
+  <div class="container">
+    <div class="section-tag">Прайс-лист</div>
+    <h2 class="section-title">6&nbsp;комплектаций&nbsp;— от&nbsp;37&nbsp;000&nbsp;₸/м²</h2>
+    <p class="section-desc">Немецкие профили Grunder и&nbsp;Funke в&nbsp;связке с&nbsp;проверенной фурнитурой. Подоконник, доставка и&nbsp;монтаж уже в&nbsp;цене.</p>
+
+    <div class="windows-table">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 55%">Комплектация</th>
+            <th>Цвет</th>
+            <th style="text-align: right">Цена за&nbsp;м²</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="profile-tag">GRUNDER 60</span> Фурнитура Futures</td>
+            <td>Белый</td>
+            <td class="price-cell" style="text-align: right">от 37 000 ₸</td>
+          </tr>
+          <tr>
+            <td><span class="profile-tag">GRUNDER 60</span> Фурнитура Futures</td>
+            <td>Дуб / Антрацит</td>
+            <td class="price-cell" style="text-align: right">от 40 000 ₸</td>
+          </tr>
+          <tr>
+            <td><span class="profile-tag">GRUNDER 70</span> Фурнитура Winhouse</td>
+            <td>Белый</td>
+            <td class="price-cell" style="text-align: right">от 55 000 ₸</td>
+          </tr>
+          <tr>
+            <td><span class="profile-tag">GRUNDER 70</span> Фурнитура Winhouse</td>
+            <td>Дуб / Антрацит</td>
+            <td class="price-cell" style="text-align: right">от 57 000 ₸</td>
+          </tr>
+          <tr>
+            <td><span class="profile-tag" style="background: rgba(255,87,34,0.1); border-color: var(--accent-2); color: var(--accent-2);">FUNKE 70</span> Фурнитура REZE</td>
+            <td>Белый</td>
+            <td class="price-cell" style="text-align: right">от 64 000 ₸</td>
+          </tr>
+          <tr>
+            <td><span class="profile-tag" style="background: rgba(255,87,34,0.1); border-color: var(--accent-2); color: var(--accent-2);">FUNKE 70</span> Фурнитура REZE</td>
+            <td>Дуб / Антрацит</td>
+            <td class="price-cell" style="text-align: right">от 67 000 ₸</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 13px; color: var(--text-dim);">В&nbsp;стоимость включено: подоконник, доставка по&nbsp;Алматы, монтаж.</p>
+  </div>
+</section>
+
+<!-- HARDWARE TABS -->
+<section>
+  <div class="container">
+    <div class="section-tag">Фурнитура</div>
+    <h2 class="section-title">Что у&nbsp;вас&nbsp;под&nbsp;ручкой</h2>
+    <p class="section-desc">Фурнитура — механизм, который делает окно окном. Именно от&nbsp;неё зависит плотность прижима, плавность хода и&nbsp;срок службы створки. Изучите все три варианта ниже.</p>
+
+    <div class="hw-tabs" role="tablist">
+      <button class="hw-tab active" data-panel="futures" role="tab">Futures <span class="hw-tab-badge">База</span></button>
+      <button class="hw-tab" data-panel="winhouse" role="tab">Winhouse <span class="hw-tab-badge">Премиум</span></button>
+      <button class="hw-tab" data-panel="reze" role="tab">REZE <span class="hw-tab-badge">Топ</span></button>
+    </div>
+
+    <div class="hw-panel active" id="futures">
+      <div>
+        <div class="hw-name">Futures</div>
+        <div class="hw-origin">Надёжный базовый уровень</div>
+        <p class="hw-desc">
+          Поворотно-откидная фурнитура стартового уровня, рассчитанная на&nbsp;массовое жилое остекление. Отличается простотой монтажа, стабильной работой на&nbsp;стандартных створках и&nbsp;адекватным ресурсом при&nbsp;правильной эксплуатации. Оптимальный выбор, когда задача&nbsp;— получить рабочее окно без переплаты за&nbsp;бренд.
+        </p>
+        <div class="hw-meta">
+          <div class="hw-meta-item"><h5>Тип механизма</h5><p>Поворотно-откидной</p></div>
+          <div class="hw-meta-item"><h5>Совместимость</h5><p>Grunder 60</p></div>
+          <div class="hw-meta-item"><h5>Сегмент</h5><p>Стандарт</p></div>
+          <div class="hw-meta-item"><h5>Гарантия</h5><p>5 лет</p></div>
+        </div>
+      </div>
+      <ul class="hw-features">
+        <li>
+          <div class="hw-feat-icon">✓</div>
+          <div>
+            <div class="hw-feat-title">Поворот и&nbsp;откид</div>
+            <div class="hw-feat-desc">Два рабочих положения створки: распашное открывание и&nbsp;режим проветривания.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">✓</div>
+          <div>
+            <div class="hw-feat-title">Плотный прижим по&nbsp;периметру</div>
+            <div class="hw-feat-desc">Несколько точек прижима створки к&nbsp;раме&nbsp;— базовая защита от&nbsp;продувания.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">✓</div>
+          <div>
+            <div class="hw-feat-title">Простая регулировка</div>
+            <div class="hw-feat-desc">Сервисное обслуживание выполняется стандартным инструментом, без&nbsp;демонтажа створки.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">₸</div>
+          <div>
+            <div class="hw-feat-title">Оптимальная цена</div>
+            <div class="hw-feat-desc">Самое доступное решение в&nbsp;линейке без&nbsp;потери функциональности окна.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hw-panel" id="winhouse">
+      <div>
+        <div class="hw-name">Winhouse</div>
+        <div class="hw-origin">Усиленная надёжность</div>
+        <p class="hw-desc">
+          Следующий уровень после&nbsp;базовой фурнитуры. Рассчитана на&nbsp;более тяжёлые створки и&nbsp;повышенные нагрузки, отличается расширенным набором положений и&nbsp;улучшенной герметизацией. Выбор для&nbsp;тех, кто&nbsp;хочет получить комфорт и&nbsp;долговечность без&nbsp;переплаты за&nbsp;премиум-сегмент.
+        </p>
+        <div class="hw-meta">
+          <div class="hw-meta-item"><h5>Тип механизма</h5><p>Поворотно-откидной, усиленный</p></div>
+          <div class="hw-meta-item"><h5>Совместимость</h5><p>Grunder 70</p></div>
+          <div class="hw-meta-item"><h5>Сегмент</h5><p>Премиум</p></div>
+          <div class="hw-meta-item"><h5>Гарантия</h5><p>5 лет</p></div>
+        </div>
+      </div>
+      <ul class="hw-features">
+        <li>
+          <div class="hw-feat-icon">◆</div>
+          <div>
+            <div class="hw-feat-title">Выдерживает тяжёлые створки</div>
+            <div class="hw-feat-desc">Подходит для&nbsp;больших окон и&nbsp;двухкамерных стеклопакетов без&nbsp;риска провисания.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">◆</div>
+          <div>
+            <div class="hw-feat-title">Микропроветривание</div>
+            <div class="hw-feat-desc">Щелевое проветривание без&nbsp;полного откидывания створки&nbsp;— комфорт зимой.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">◆</div>
+          <div>
+            <div class="hw-feat-title">Противовзломные элементы</div>
+            <div class="hw-feat-desc">Базовая защита от&nbsp;несанкционированного отжима створки снаружи.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">◆</div>
+          <div>
+            <div class="hw-feat-title">Ресурс при&nbsp;ежедневной работе</div>
+            <div class="hw-feat-desc">Рассчитана на&nbsp;многократное открытие-закрытие без&nbsp;потери прижима.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hw-panel" id="reze">
+      <div>
+        <div class="hw-name">REZE</div>
+        <div class="hw-origin">Турция · YABA · с&nbsp;2009&nbsp;года</div>
+        <p class="hw-desc">
+          Фурнитура REZE&nbsp;— современная турецкая система с&nbsp;модульной архитектурой. Компания-производитель YABA специализируется на&nbsp;оконно-дверной фурнитуре, продукция экспортируется более чем в&nbsp;20&nbsp;стран. В&nbsp;Казахстане поставляется вместе с&nbsp;немецкими профилями Funke&nbsp;— это связка премиум-уровня.
+        </p>
+        <div class="hw-meta">
+          <div class="hw-meta-item"><h5>Производитель</h5><p>YABA (Турция)</p></div>
+          <div class="hw-meta-item"><h5>Совместимость</h5><p>Funke 70</p></div>
+          <div class="hw-meta-item"><h5>Сегмент</h5><p>Топ-уровень</p></div>
+          <div class="hw-meta-item"><h5>Гарантия</h5><p>5 лет</p></div>
+        </div>
+      </div>
+      <ul class="hw-features">
+        <li>
+          <div class="hw-feat-icon">★</div>
+          <div>
+            <div class="hw-feat-title">Противовзломные цапфы в&nbsp;базе</div>
+            <div class="hw-feat-desc">Регулируемые противовзломные цапфы идут&nbsp;в&nbsp;стандартной комплектации&nbsp;— защита от&nbsp;отжатия створки.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">★</div>
+          <div>
+            <div class="hw-feat-title">Модульная конструкция</div>
+            <div class="hw-feat-desc">Из&nbsp;небольшого числа элементов собираются комплекты под&nbsp;разные створки&nbsp;— универсальность и&nbsp;ремонтопригодность.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">★</div>
+          <div>
+            <div class="hw-feat-title">Многоступенчатое проветривание</div>
+            <div class="hw-feat-desc">Створка фиксируется в&nbsp;нескольких положениях откида&nbsp;— выбор комфортного угла проветривания.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">★</div>
+          <div>
+            <div class="hw-feat-title">Мягкий ход и&nbsp;плотный прижим</div>
+            <div class="hw-feat-desc">Регулируемые цапфы обеспечивают лёгкое вращение ручки при&nbsp;максимальном прижиме.</div>
+          </div>
+        </li>
+        <li>
+          <div class="hw-feat-icon">★</div>
+          <div>
+            <div class="hw-feat-title">Международная сертификация</div>
+            <div class="hw-feat-desc">Соответствие международным стандартам качества. Поставляется более чем&nbsp;в&nbsp;20&nbsp;стран мира.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUME INFO -->
+<section style="background: var(--bg-elev);">
+  <div class="container">
+    <div class="section-tag">Большие объёмы</div>
+    <h2 class="section-title">От&nbsp;1000&nbsp;м²&nbsp;— цена договорная</h2>
+
+    <div class="volume-block">
+      <div class="volume-headline">Индивидуальные условия для&nbsp;крупных заказов</div>
+      <p class="volume-text">
+        Если у&nbsp;вас&nbsp;объект от&nbsp;<strong>1000&nbsp;м²</strong>&nbsp;— жилой комплекс, коммерческое здание, коттеджный посёлок или дилерский заказ&nbsp;— мы&nbsp;рассчитываем цену отдельно под&nbsp;ваш проект. Учитываем специфику объекта, график поставки, сложность монтажа и&nbsp;персональные условия. Отправьте ТЗ&nbsp;или объём&nbsp;— подготовим предложение в&nbsp;течение 24&nbsp;часов.
+      </p>
+      <div style="margin-top: 32px; position: relative;">
+        <a href="https://wa.me/77051004141" class="btn btn-primary">Запросить индивидуальный расчёт</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section>
+  <div class="container">
+    <div class="section-tag">Калькулятор</div>
+    <h2 class="section-title">Онлайн-расчёт&nbsp;за&nbsp;10&nbsp;секунд</h2>
+    <p class="section-desc">Примерная стоимость остекления. Точная цена&nbsp;— после бесплатного замера.</p>
+
+    <div class="calc">
+      <div class="calc-form">
+        <label>Профиль и&nbsp;комплектация</label>
+        <select id="profile">
+          <option value="37000">Grunder 60 Futures, белый — 37 000 ₸/м²</option>
+          <option value="40000">Grunder 60 Futures, дуб/антрацит — 40 000 ₸/м²</option>
+          <option value="55000">Grunder 70 Winhouse, белый — 55 000 ₸/м²</option>
+          <option value="57000">Grunder 70 Winhouse, дуб/антрацит — 57 000 ₸/м²</option>
+          <option value="64000">Funke 70 REZE, белый — 64 000 ₸/м²</option>
+          <option value="67000">Funke 70 REZE, дуб/антрацит — 67 000 ₸/м²</option>
+        </select>
+
+        <label>Площадь остекления, м²</label>
+        <input type="number" id="area" value="20" min="1" max="10000">
+
+        <label>Тип объекта &mdash; помогает&nbsp;нам подобрать нужное решение</label>
+        <div class="type-selector" id="typeSelector">
+          <button type="button" class="type-card selected" data-type="apartment">
+            <div class="type-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
+            </div>
+            <div class="type-card-title">Квартира / дом</div>
+            <div class="type-card-sub">Розница · частное жильё</div>
+          </button>
+          <button type="button" class="type-card" data-type="commercial">
+            <div class="type-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v18"/><path d="M16 10h4a1 1 0 0 1 1 1v11"/><path d="M3 22h18"/><path d="M8 7h1M8 11h1M8 15h1M12 7h1M12 11h1M12 15h1"/></svg>
+            </div>
+            <div class="type-card-title">Коммерция</div>
+            <div class="type-card-sub">Офис, магазин, кафе</div>
+          </button>
+          <button type="button" class="type-card" data-type="construction">
+            <div class="type-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l12-3v4"/><path d="M4 11h12"/><path d="M4 15h12"/><path d="M4 7l12 4"/><path d="M16 21V11l4 1v9"/><path d="M3 21h18"/></svg>
+            </div>
+            <div class="type-card-title">Стройка / ЖК</div>
+            <div class="type-card-sub">Застройщик, подрядчик</div>
+          </button>
+          <button type="button" class="type-card" data-type="dealer">
+            <div class="type-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+            </div>
+            <div class="type-card-title">Дилерство</div>
+            <div class="type-card-sub">Перепродажа, опт</div>
+          </button>
+        </div>
+        <div class="type-hint" id="typeHint">
+          Подбираем стандартную комплектацию и&nbsp;замер по&nbsp;адресу. Срок производства&nbsp;— до&nbsp;7&nbsp;рабочих дней.
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-result-label">Предварительная стоимость</div>
+        <div class="calc-total" id="total">740 000 ₸</div>
+        <div style="font-size: 13px; color: var(--text-mute);" id="detail">20 м² × 37 000 ₸/м²</div>
+        <div class="calc-info" id="info">
+          Точная цена фиксируется после&nbsp;бесплатного замера.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section>
+  <div class="container">
+    <div class="section-tag">Условия работы</div>
+    <h2 class="section-title">Всё по&nbsp;делу</h2>
+
+    <div class="terms-grid">
+      <div class="term">
+        <h4>Оплата</h4>
+        <p>70% аванс, 30% после&nbsp;доставки либо монтажа. Для&nbsp;юр.&nbsp;лиц&nbsp;— работа по&nbsp;безналу и&nbsp;договору.</p>
+      </div>
+      <div class="term">
+        <h4>Договор</h4>
+        <p>Официальный договор поставки и&nbsp;монтажа. Полный пакет закрывающих документов.</p>
+      </div>
+      <div class="term">
+        <h4>Замер</h4>
+        <p>При&nbsp;оформлении заказа выезд замерщика по&nbsp;Алматы&nbsp;— бесплатно.</p>
+      </div>
+      <div class="term">
+        <h4>Сроки&nbsp;— по&nbsp;объёму</h4>
+        <p>До&nbsp;50&nbsp;м²&nbsp;— 5–7 раб.&nbsp;дней<br>50–200&nbsp;м²&nbsp;— 10–14 раб.&nbsp;дней<br>200–1000&nbsp;м²&nbsp;— 15–25 раб.&nbsp;дней<br>от&nbsp;1000&nbsp;м²&nbsp;— по&nbsp;графику</p>
+      </div>
+      <div class="term">
+        <h4>Гарантия</h4>
+        <p>5 лет на&nbsp;всё: профиль, фурнитуру, стеклопакет и&nbsp;монтаж. Гарантийный сервис в&nbsp;течение суток.</p>
+      </div>
+      <div class="term">
+        <h4>Объёмы от&nbsp;1000&nbsp;м²</h4>
+        <p>Индивидуальные условия и&nbsp;цена договорная. Расчёт в&nbsp;течение 24&nbsp;часов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background: var(--bg-elev);">
+  <div class="container">
+    <div class="section-tag">Как работаем</div>
+    <h2 class="section-title">4&nbsp;шага от&nbsp;заявки до&nbsp;сдачи</h2>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Заявка</h4>
+        <p>Вы&nbsp;оставляете объём или ТЗ. Мы&nbsp;связываемся в&nbsp;течение часа в&nbsp;рабочее время.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Замер и&nbsp;расчёт</h4>
+        <p>Бесплатный выезд замерщика. Смета и&nbsp;договор в&nbsp;течение 1–2&nbsp;рабочих дней.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Производство</h4>
+        <p>Договор, аванс 70%, производство на&nbsp;собственной линии. Срок&nbsp;— по&nbsp;объёму.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Монтаж и&nbsp;сдача</h4>
+        <p>Доставка, монтаж, сдача по&nbsp;акту. Гарантийный сервис 5&nbsp;лет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Обсудим ваш&nbsp;проект?</h2>
+    <p>Отправьте объём или ТЗ&nbsp;— подготовим расчёт. Для заказов от&nbsp;1000&nbsp;м²&nbsp;— индивидуальное предложение за&nbsp;24&nbsp;часа.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/77051004141" class="btn btn-primary">Написать в&nbsp;WhatsApp</a>
+      <a href="https://wa.me/77051004141?text=Здравствуйте!%20Хочу%20обсудить%20проект" class="btn btn-outline">Обсудить проект</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom: 12px;">
+          <div class="logo-mark"></div>
+          WindowLab
+        </div>
+        <p style="color: var(--text-mute); max-width: 420px;">Производство и&nbsp;монтаж пластиковых окон в&nbsp;Алматы. Работаем с&nbsp;заказами B2B и&nbsp;розницей&nbsp;— от&nbsp;одного окна до&nbsp;крупных объектов.</p>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <a href="https://wa.me/77051004141">Написать в WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 WindowLab. Все&nbsp;права защищены.</div>
+      <div>Цены действительны до&nbsp;01.06.2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Hardware tabs =====
+  const tabs = document.querySelectorAll('.hw-tab');
+  const panels = document.querySelectorAll('.hw-panel');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(t.dataset.panel).classList.add('active');
+    });
+  });
+
+  // ===== Type selector =====
+  const typeCards = document.querySelectorAll('.type-card');
+  const typeHint = document.getElementById('typeHint');
+  const typeHints = {
+    apartment: 'Стандартная комплектация под&nbsp;ваш проём, замер по&nbsp;адресу. Срок производства&nbsp;— 5–7 раб.&nbsp;дней. Оптимально для&nbsp;розничного заказа.',
+    commercial: 'Учитываем витринное остекление, двери, большие створки и&nbsp;требования к&nbsp;безопасности. Рекомендуем профиль 70&nbsp;мм.',
+    construction: 'Работаем по&nbsp;ТЗ&nbsp;и&nbsp;проектной документации. Возможен заказ партиями, согласование графика монтажа под&nbsp;ваш план сдачи.',
+    dealer: 'Условия для&nbsp;перепродажи и&nbsp;опта. При&nbsp;регулярных заказах&nbsp;— персональный прайс. Отправьте номенклатуру для&nbsp;расчёта.'
+  };
+  typeCards.forEach(c => {
+    c.addEventListener('click', () => {
+      typeCards.forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected');
+      typeHint.innerHTML = typeHints[c.dataset.type];
+    });
+  });
+
+  // ===== Calculator =====
+  const profile = document.getElementById('profile');
+  const area = document.getElementById('area');
+  const total = document.getElementById('total');
+  const detail = document.getElementById('detail');
+  const info = document.getElementById('info');
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+  }
+
+  function calc() {
+    const price = parseFloat(profile.value);
+    const sqm = parseFloat(area.value) || 0;
+    const sum = price * sqm;
+
+    total.textContent = fmt(sum);
+    detail.textContent = sqm + ' м² × ' + fmt(price).replace(' ₸', ' ₸/м²');
+
+    if (sqm >= 1000) {
+      info.innerHTML = '<strong style="color: var(--accent);">Объём от 1000 м²</strong> — индивидуальный расчёт. Стоимость рассчитывается персонально под ваш проект.';
+    } else {
+      info.innerHTML = 'Точная цена фиксируется после&nbsp;бесплатного замера. Заказы от&nbsp;1000&nbsp;м²&nbsp;— индивидуальные условия.';
+    }
+  }
+
+  profile.addEventListener('change', calc);
+  area.addEventListener('input', calc);
+  calc();
+</script>
+</body>
+</html>
